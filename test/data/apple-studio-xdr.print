@@ -1,4 +1,4 @@
-make: {null}
+make: OUI(00-10-FA)
 model: Studio Display XDR
 serial: 0xD540D05F
 HDR static metadata:
