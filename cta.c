@@ -400,8 +400,6 @@ parse_hdmi_scds(struct di_cta *cta, struct di_cta_hdmi_scds *scds,
 	dsc->supports_native_420 = has_bit(data[11 + offset], 6);
 	if (has_bit(data[11 + offset], 2))
 		add_failure(cta, "%s: DSC_16bpc bit is reserved.", block_name);
-	if (get_bit_range(data[11 + offset], 5, 4) != 0)
-		add_failure(cta, "%s: Bits 4 and 5 of byte 11 are reserved.", block_name);
 
 	max_slices = get_bit_range(data[12 + offset], 3, 0);
 	switch (max_slices) {
