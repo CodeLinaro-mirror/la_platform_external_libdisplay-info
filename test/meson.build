@@ -98,22 +98,24 @@ endforeach
 
 gen_targets = edid_gen_targets + displayid_gen_targets
 
-subproject(
-	'v4l-utils',
-	required: false,
-	default_options: [
-		'bpf=disabled',
-		'gconv=disabled',
-		'jpeg=disabled',
-		'libdvbv5=disabled',
-		'qv4l2=disabled',
-		'qvidcap=disabled',
-		'v4l2-tracer=disabled',
-		'v4l-plugins=false',
-		'v4l-wrappers=false',
-		'doxygen-doc=disabled',
-	],
-)
+if not meson.is_subproject()
+	subproject(
+		'v4l-utils',
+		required: false,
+		default_options: [
+			'bpf=disabled',
+			'gconv=disabled',
+			'jpeg=disabled',
+			'libdvbv5=disabled',
+			'qv4l2=disabled',
+			'qvidcap=disabled',
+			'v4l2-tracer=disabled',
+			'v4l-plugins=false',
+			'v4l-wrappers=false',
+			'doxygen-doc=disabled',
+		],
+	)
+endif
 ref_edid_decode = find_program('edid-decode', native: true, required: false)
 if ref_edid_decode.found()
 	test_env += 'REF_EDID_DECODE=' + ref_edid_decode.full_path()
